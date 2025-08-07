@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #d9e4f5, #ffffff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        .result-box {
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            animation: fadeIn 1.5s ease;
+        }
+
+        .result-box h1 {
+            font-size: 30px;
+            color: #2e3c62;
+            margin-bottom: 20px;
+        }
+
+        .result-text {
+            font-size: 22px;
+            color: #4caf50;
+            font-weight: bold;
+        }
+
+        .home-btn {
+            margin-top: 30px;
+            padding: 10px 25px;
+            font-size: 16px;
+            background-color: #2e3c62;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .home-btn:hover {
+            background-color: #1c2843;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="result-box">
+    <h1>Prediction Result</h1>
+    <div class="result-text">{{ result }}</div>
+    <form action="{{ url_for('upload') }}">
+        <button class="home-btn">Try Another</button>
+    </form>
+</div>
+
+</body>
+</html>
